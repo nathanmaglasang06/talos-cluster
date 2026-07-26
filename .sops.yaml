@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: talsecret\.sops\.yaml$
+    age: age15ufcumnaexskmgsr2v4na47lndgxtlsh6kdfst303qcp0eug44tq6d5dmg

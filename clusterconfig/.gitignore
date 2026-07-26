@@ -1,0 +1,11 @@
+homelab_cluster-talos-o51-ar4.yaml
+homelab_cluster-g1.yaml
+homelab_cluster-g2.yaml
+homelab_cluster-g3.yaml
+homelab_cluster-g4.yaml
+talosconfig
+clusterconfig/
+age.key
+kubeconfig
+talosconfig
+*.key

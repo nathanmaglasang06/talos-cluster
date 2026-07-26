@@ -1,0 +1,32 @@
+clusterName: homelab_cluster
+endpoint: https://192.168.0.100:6443
+allowSchedulingOnControlPlanes: false
+
+nodes:
+  - hostname: talos-o51-ar4
+    ipAddress: 192.168.0.100
+    controlPlane: true
+    installDisk: /dev/nvme0n1
+
+  - hostname: g1
+    ipAddress: 192.168.0.101
+    controlPlane: false
+    installDisk: /dev/nvme0n1
+
+  - hostname: g2
+    ipAddress: 192.168.0.102
+    controlPlane: false
+    installDisk: /dev/nvme0n1
+
+  - hostname: g3
+    ipAddress: 192.168.0.103
+    controlPlane: false
+    installDisk: /dev/nvme0n1
+
+  - hostname: g4
+    ipAddress: 192.168.0.104
+    controlPlane: false
+    installDisk: /dev/nvme0n1
+
+talosVersion: v1.13.4
+kubernetesVersion: v1.36.1
