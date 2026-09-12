@@ -36,24 +36,38 @@ Secrets in this repo are encrypted at rest (`talsecret.sops.yaml`). Nothing here
 - [`talhelper`](https://budimanjojo.github.io/talhelper/latest/)
 - [`sops`](https://github.com/getsops/sops)
 - [`age`](https://github.com/FiloSottile/age)
+- [`direnv`](https://direnv.net/) (optional, but recommended — auto-loads `SOPS_AGE_KEY_FILE` from `.envrc` below)
 - Your `age` **private** key at `~/.config/talhelper/age.key` (not in this repo — kept locally, backed up separately)
 
 ## Regenerating machine configs from scratch
 
+This repo ships a `.envrc` and `Makefile` to cut the manual steps down:
+
 1. Clone this repo.
-2. Point sops at your local private key:
+2. If you have `direnv` installed, run `direnv allow` once (it'll auto-export `SOPS_AGE_KEY_FILE` from then on). Otherwise, export it manually:
    ```bash
    export SOPS_AGE_KEY_FILE=~/.config/talhelper/age.key
    ```
 3. Render machine configs:
    ```bash
-   talhelper genconfig
+   make genconfig
    ```
    This decrypts `talsecret.sops.yaml` and writes real per-node configs into `clusterconfig/` (gitignored, local only).
 4. Apply to a node in maintenance mode:
    ```bash
-   talosctl apply-config --insecure -n <node-ip> -f clusterconfig/<hostname>.yaml
+   make apply NODE=<node-ip> FILE=<hostname>.yaml
    ```
+
+<details>
+<summary>Equivalent raw commands (if you'd rather not use the Makefile)</summary>
+
+```bash
+export SOPS_AGE_KEY_FILE=~/.config/talhelper/age.key
+talhelper genconfig
+talosctl apply-config --insecure -n <node-ip> -f clusterconfig/<hostname>.yaml
+```
+
+</details>
 
 ## Bootstrapping a brand-new cluster (reference only — do not re-run on the live cluster)
 
@@ -80,4 +94,5 @@ Note: this does **not** rotate the actual Talos cluster secrets/certs themselves
 
 - `talsecret.sops.yaml` is encrypted — safe to be in a public repo, but treat the decrypted contents (and your local `age.key`) as fully sensitive.
 - `clusterconfig/` and `talosconfig` are **never** committed — they contain plaintext certs and admin credentials.
+- The client `talosconfig` (e.g. `~/.talos/config`) is fully regenerable at any time via `talhelper genconfig`, since it's derived from `talsecret.sops.yaml` + your `age.key`. There's no need to keep loose backup copies of it scattered around the filesystem — one working copy is enough.
 - Internal IPs shown above are private (RFC1918) and not reachable outside the local network.
