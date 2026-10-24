@@ -12,21 +12,32 @@ nodes:
     ipAddress: 192.168.0.101
     controlPlane: false
     installDisk: /dev/nvme0n1
+    schematic: &workerSchematic
+      # Intel UHD 630 iGPU (QuickSync) for Jellyfin hardware transcoding.
+      # Factory schematic ID: 4b3cd373a192c8469e859b7a0cfbed3ecc3577c4a2d346a37b0aeff9cd17cdb0
+      customization:
+        systemExtensions:
+          officialExtensions:
+            - siderolabs/i915
+            - siderolabs/intel-ucode
 
   - hostname: g2
     ipAddress: 192.168.0.102
     controlPlane: false
     installDisk: /dev/nvme0n1
+    schematic: *workerSchematic
 
   - hostname: g3
     ipAddress: 192.168.0.103
     controlPlane: false
     installDisk: /dev/nvme0n1
+    schematic: *workerSchematic
 
   - hostname: g4
     ipAddress: 192.168.0.104
     controlPlane: false
     installDisk: /dev/nvme0n1
+    schematic: *workerSchematic
 
 talosVersion: v1.13.4
 kubernetesVersion: v1.36.1
